@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Belleza Clínica Estética em Luanda — Harmonização facial, limpeza de pele e rejuvenescimento. Resultados reais em poucas sessões. Agende agora pelo WhatsApp.">
+<title>Belleza Clínica Estética — Luanda</title>
+
+<style>
+  /* ─── TOKENS ──────────────────────────────────────────────── */
+  :root {
+    --blush:    #F2D4C8;
+    --rose:     #C8826A;
+    --deep:     #3B1F1A;
+    --cream:    #FBF7F4;
+    --gold:     #C9A96E;
+    --whatsapp: #25D366;
+    --wa-dark:  #1DA851;
+    --text:     #2A1512;
+    --muted:    #7A5A52;
+    --white:    #FFFFFF;
+
+    --font-display: 'Georgia', 'Times New Roman', serif;
+    --font-body:    system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    --ease: cubic-bezier(.22,.68,0,1.2);
+    --radius: 16px;
+  }
+
+  /* ─── RESET ──────────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { text-decoration: none; color: inherit; }
+
+  /* ─── UTILITIES ──────────────────────────────────────────── */
+  .container { width: min(90%, 1100px); margin-inline: auto; }
+  .tag {
+    display: inline-block;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: .6rem;
+  }
+
+  /* FADE-IN on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .65s ease, transform .65s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ─── ICONS (SVG) ────────────────────────────────────────── */
+  .icon {
+    width: 24px;
+    height: 24px;
+    display: inline-block;
+    flex-shrink: 0;
+    fill: currentColor;
+  }
+  .icon-lg {
+    width: 40px;
+    height: 40px;
+  }
+  .icon-xl {
+    width: 56px;
+    height: 56px;
+  }
+
+  /* ─── WA BUTTON SHARED ──────────────────────────────────── */
+  .wa-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    background: var(--whatsapp);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1rem;
+    padding: .85rem 1.8rem;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: background .2s, transform .2s var(--ease), box-shadow .2s;
+    box-shadow: 0 6px 24px rgba(37,211,102,.35);
+    text-align: center;
+  }
+  .wa-btn:hover {
+    background: var(--wa-dark);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 10px 32px rgba(37,211,102,.45);
+  }
+
+  /* ─── TOP BAR ─────────────────────────────────────────────── */
+  .top-bar {
+    background: var(--whatsapp);
+    color: var(--white);
+    text-align: center;
+    padding: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .03em;
+  }
+
+  /* ─── HEADER / NAV ───────────────────────────────────────── */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(251,247,244,.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(200,130,106,.12);
+    padding: .9rem 0;
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    color: var(--deep);
+    letter-spacing: .04em;
+  }
+  .logo span { color: var(--rose); }
+  .nav-cta {
+    font-size: .82rem;
+    padding: .55rem 1.1rem;
+  }
+
+  /* ─── HERO ───────────────────────────────────────────────── */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #FBF7F4 0%, #F5E8E0 60%, #EDD5C5 100%);
+    padding: 5rem 0 3rem;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 10%, rgba(201,169,110,.18) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: .4rem;
+    background: rgba(200,130,106,.12);
+    border: 1px solid rgba(200,130,106,.3);
+    border-radius: 50px;
+    padding: .3rem .9rem;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    color: var(--rose);
+    margin-bottom: 1.2rem;
+    text-transform: uppercase;
+  }
+  .hero-eyebrow::before {
+    content: '●'; font-size: .45rem;
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; } 50% { opacity: .3; }
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.18;
+    color: var(--deep);
+    margin-bottom: 1rem;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--rose);
+    position: relative;
+  }
+  .hero h1 em::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0; right: 0; height: 3px;
+    background: var(--gold);
+    border-radius: 2px;
+  }
+  .hero p {
+    font-size: 1.08rem;
+    line-height: 1.7;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    max-width: 440px;
+  }
+  .hero-stats {
+    display: flex; gap: 2rem; margin-top: 2rem;
+  }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    color: var(--deep);
+    font-weight: 700;
+    line-height: 1;
+  }
+  .stat-label { font-size: .78rem; color: var(--muted); margin-top: .15rem; }
+
+  /* ─── HERO VISUAL WITH IMAGE ────────────────────────────── */
+  .hero-visual {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    background: linear-gradient(160deg, #EDD5C5, #C8826A);
+    box-shadow: 0 32px 80px rgba(59,31,26,.2);
+  }
+  .hero-visual-inner {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 2rem;
+    gap: 1.2rem;
+    position: relative;
+  }
+  .hero-image-wrap {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+  }
+  .hero-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hero-image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(59,31,26,.15) 0%, rgba(59,31,26,.45) 100%);
+    z-index: 1;
+  }
+  .hero-content-overlay {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    padding: 1rem;
+  }
+  .visual-tag {
+    background: var(--gold);
+    color: var(--white);
+    font-size: .7rem; font-weight: 800;
+    letter-spacing: .1em; text-transform: uppercase;
+    padding: .3rem .7rem; border-radius: 50px;
+    align-self: flex-start;
+  }
+  .visual-badge {
+    background: rgba(255,255,255,.95);
+    backdrop-filter: blur(8px);
+    border-radius: var(--radius);
+    padding: .9rem 1.2rem;
+    width: 100%;
+    max-width: 220px;
+    box-shadow: 0 8px 24px rgba(59,31,26,.12);
+    align-self: flex-start;
+  }
+  .badge-stars { color: #F59E0B; font-size: 1.1rem; letter-spacing: .05em; }
+  .badge-text { font-size: .82rem; color: var(--text); font-weight: 600; margin-top: .2rem; }
+  .badge-sub { font-size: .73rem; color: var(--muted); }
+
+  /* ─── URGENCY BANNER ─────────────────────────────────────── */
+  .urgency-bar {
+    background: var(--deep);
+    color: var(--white);
+    text-align: center;
+    padding: .75rem 1rem;
+    font-size: .88rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+  }
+  .urgency-bar strong { color: var(--gold); }
+  #countdown { font-variant-numeric: tabular-nums; }
+
+  /* ─── SOCIAL PROOF ───────────────────────────────────────── */
+  .proof { padding: 5rem 0; background: var(--white); }
+  .section-header { text-align: center; margin-bottom: 3rem; }
+  .section-header h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    color: var(--deep);
+    margin-bottom: .5rem;
+  }
+  .section-header p { color: var(--muted); font-size: 1rem; max-width: 500px; margin-inline: auto; }
+
+  .proof-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+  .proof-card {
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(59,31,26,.08);
+    background: var(--cream);
+    transition: transform .25s var(--ease), box-shadow .25s;
+  }
+  .proof-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(59,31,26,.14);
+  }
+  .before-after {
+    display: grid; grid-template-columns: 1fr 1fr;
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+  }
+  .ba-side {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: .6rem;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    position: relative;
+  }
+  .ba-side img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+  }
+  .ba-side .ba-label {
+    position: relative;
+    z-index: 2;
+    background: rgba(0,0,0,.5);
+    color: #fff;
+    padding: .2rem .8rem;
+    border-radius: 20px;
+    font-size: .7rem;
+    backdrop-filter: blur(4px);
+  }
+  .ba-before {
+    background: linear-gradient(160deg, #D4C4BE, #B89A90);
+  }
+  .ba-after {
+    background: linear-gradient(160deg, #E8C4B0, #C8826A);
+  }
+  .ba-divider {
+    position: absolute; left: 50%; top: 0; bottom: 0;
+    width: 2px; background: var(--white);
+    transform: translateX(-50%);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 3;
+  }
+  .ba-divider::after {
+    content: '↔';
+    background: var(--white);
+    padding: .2rem;
+    border-radius: 50%;
+    font-size: .7rem;
+    color: var(--rose);
+    font-weight: 900;
+  }
+  .proof-info { padding: 1rem 1.2rem; }
+  .proof-title { font-weight: 700; font-size: .95rem; color: var(--deep); }
+  .proof-desc { font-size: .82rem; color: var(--muted); margin-top: .2rem; }
+  .proof-result {
+    display: inline-block;
+    margin-top: .5rem;
+    background: rgba(200,130,106,.1);
+    color: var(--rose);
+    font-size: .75rem; font-weight: 700;
+    padding: .2rem .6rem; border-radius: 50px;
+  }
+
+  /* ─── IMAGE PLACEHOLDER STYLES ──────────────────────────── */
+  .img-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #e8ddd8, #d4c4be);
+    color: rgba(59,31,26,.3);
+    font-weight: 600;
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+  }
+  .img-placeholder .icon {
+    width: 40px;
+    height: 40px;
+    opacity: .3;
+  }
+
+  .proof-counter {
+    text-align: center;
+    background: linear-gradient(135deg, var(--blush), #E8C4B0);
+    border-radius: var(--radius);
+    padding: 1.5rem 2rem;
+    display: flex; align-items: center; justify-content: center; gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .counter-num {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    color: var(--deep);
+    font-weight: 700;
+    line-height: 1;
+  }
+  .counter-label { font-size: .85rem; color: var(--muted); }
+  .counter-divider { width: 1px; height: 40px; background: rgba(59,31,26,.15); }
+
+  /* Testimonials */
+  .testimonials {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.2rem;
+    margin-top: 2.5rem;
+  }
+  .testi-card {
+    background: var(--cream);
+    border-radius: var(--radius);
+    padding: 1.3rem;
+    border-left: 3px solid var(--rose);
+    font-size: .88rem;
+    line-height: 1.6;
+    color: var(--text);
+    position: relative;
+  }
+  .testi-card::before { content: '"'; font-size: 3rem; color: var(--blush); line-height: 0; vertical-align: -1rem; margin-right: .2rem; font-family: var(--font-display); }
+  .testi-author {
+    margin-top: .8rem;
+    font-size: .78rem;
+    font-weight: 700;
+    color: var(--rose);
+  }
+  .testi-stars { color: #F59E0B; font-size: .85rem; margin-bottom: .3rem; }
+
+  /* ─── BENEFITS ───────────────────────────────────────────── */
+  .benefits { padding: 5rem 0; background: var(--cream); }
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .benefit-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.8rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(59,31,26,.06);
+    transition: transform .25s var(--ease), box-shadow .25s;
+    border-top: 3px solid transparent;
+  }
+  .benefit-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(59,31,26,.12);
+    border-top-color: var(--rose);
+  }
+  .benefit-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--blush);
+    color: var(--rose);
+    margin-bottom: 1rem;
+  }
+  .benefit-icon .icon {
+    width: 28px;
+    height: 28px;
+  }
+  .benefit-title {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--deep);
+    margin-bottom: .4rem;
+  }
+  .benefit-text { font-size: .85rem; color: var(--muted); line-height: 1.6; }
+
+  /* ─── GUARANTEE ───────────────────────────────────────────── */
+  .guarantee {
+    background: var(--white);
+    padding: 3rem 0;
+    text-align: center;
+    border-top: 1px solid rgba(200,130,106,.12);
+    border-bottom: 1px solid rgba(200,130,106,.12);
+  }
+  .guarantee .icon {
+    width: 48px;
+    height: 48px;
+    color: var(--whatsapp);
+  }
+  .guarantee h3 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: var(--deep);
+    margin: .5rem 0 .3rem;
+  }
+  .guarantee p {
+    color: var(--muted);
+    max-width: 500px;
+    margin-inline: auto;
+    font-size: .95rem;
+  }
+
+  /* ─── PROCEDURES ─────────────────────────────────────────── */
+  .procedures {
+    padding: 5rem 0;
+    background: linear-gradient(160deg, #3B1F1A, #5A2E25);
+    color: var(--white);
+  }
+  .procedures .section-header h2 { color: var(--white); }
+  .procedures .section-header p { color: rgba(255,255,255,.65); }
+  .procedures .tag { color: var(--gold); }
+
+  .proc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.2rem;
+    margin-top: 2.5rem;
+  }
+  .proc-card {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: var(--radius);
+    padding: 1.6rem;
+    transition: background .2s, transform .25s var(--ease);
+    cursor: default;
+  }
+  .proc-card:hover {
+    background: rgba(255,255,255,.13);
+    transform: translateY(-3px);
+  }
+  .proc-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.1);
+    color: var(--gold);
+    margin-bottom: .8rem;
+  }
+  .proc-icon .icon {
+    width: 24px;
+    height: 24px;
+  }
+  .proc-name {
+    font-weight: 700; font-size: 1.05rem;
+    color: var(--white); margin-bottom: .4rem;
+  }
+  .proc-desc { font-size: .85rem; color: rgba(255,255,255,.65); line-height: 1.6; }
+  .proc-tag {
+    display: inline-block; margin-top: .8rem;
+    background: rgba(201,169,110,.2);
+    color: var(--gold);
+    border: 1px solid rgba(201,169,110,.35);
+    font-size: .7rem; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase;
+    padding: .25rem .65rem; border-radius: 50px;
+  }
+
+  /* ─── URGENCY SECTION ────────────────────────────────────── */
+  .urgency {
+    padding: 4.5rem 0;
+    background: var(--white);
+    text-align: center;
+  }
+  .urgency-box {
+    max-width: 680px; margin-inline: auto;
+    background: linear-gradient(135deg, #FBF0EB, #F5E0D5);
+    border: 2px solid rgba(200,130,106,.25);
+    border-radius: 24px;
+    padding: 3rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .urgency-box::before {
+    content: '';
+    position: absolute; top: -50px; right: -50px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(200,130,106,.08);
+  }
+  .urgency-badge {
+    display: inline-flex; align-items: center; gap: .4rem;
+    background: #FEF3C7; border: 1px solid #F59E0B;
+    color: #92400E;
+    font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em;
+    padding: .35rem .9rem; border-radius: 50px;
+    margin-bottom: 1.2rem;
+  }
+  .urgency-badge .icon {
+    width: 14px;
+    height: 14px;
+  }
+  .urgency-box h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    color: var(--deep);
+    margin-bottom: .6rem;
+  }
+  .urgency-box p { color: var(--muted); font-size: 1rem; line-height: 1.6; margin-bottom: 1.8rem; }
+  .slots {
+    display: flex; justify-content: center; gap: .5rem;
+    margin-bottom: 2rem; flex-wrap: wrap;
+  }
+  .slot {
+    width: 36px; height: 12px; border-radius: 4px;
+    transition: background .3s;
+  }
+  .slot.taken { background: #F87171; }
+  .slot.free  { background: var(--whatsapp); }
+  .slots-label {
+    font-size: .82rem; color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+  .slots-label strong { color: var(--rose); }
+
+  /* Countdown */
+  .countdown-wrap {
+    display: flex; justify-content: center; gap: .6rem;
+    margin-bottom: 1.8rem;
+  }
+  .cd-block {
+    background: var(--deep);
+    color: var(--white);
+    border-radius: 10px;
+    padding: .7rem .9rem;
+    text-align: center;
+    min-width: 60px;
+  }
+  .cd-num {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .cd-label { font-size: .62rem; text-transform: uppercase; letter-spacing: .1em; opacity: .6; margin-top: .15rem; }
+
+  /* ─── FINAL CTA ──────────────────────────────────────────── */
+  .final-cta {
+    padding: 5rem 0;
+    background: linear-gradient(135deg, var(--deep) 0%, #5A2E25 100%);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .final-cta::before {
+    content: '';
+    position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,169,110,.15) 0%, transparent 70%);
+  }
+  .final-cta h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    color: var(--white);
+    margin-bottom: .7rem;
+  }
+  .final-cta p { color: rgba(255,255,255,.7); font-size: 1.05rem; max-width: 480px; margin-inline: auto 0; margin: 0 auto 2rem; line-height: 1.7; }
+  .final-cta .wa-btn {
+    font-size: 1.15rem;
+    padding: 1rem 2.2rem;
+    box-shadow: 0 10px 40px rgba(37,211,102,.5);
+  }
+  .final-cta .wa-btn:hover { box-shadow: 0 16px 50px rgba(37,211,102,.6); }
+  .final-note {
+    margin-top: 1rem;
+    font-size: .8rem;
+    color: rgba(255,255,255,.45);
+  }
+
+  /* ─── FLOATING WA BUTTON ─────────────────────────────────── */
+  .float-wa {
+    position: fixed;
+    bottom: 1.5rem; right: 1.5rem;
+    z-index: 200;
+    display: flex; align-items: center; gap: .5rem;
+    background: var(--whatsapp);
+    color: var(--white);
+    font-weight: 700;
+    font-size: .9rem;
+    padding: .75rem 1.2rem;
+    border-radius: 50px;
+    box-shadow: 0 8px 30px rgba(37,211,102,.5);
+    cursor: pointer;
+    transition: transform .2s var(--ease), box-shadow .2s;
+    animation: float-in .5s var(--ease) 1.5s both;
+  }
+  @keyframes float-in {
+    from { opacity: 0; transform: translateY(20px) scale(.9); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .float-wa:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 14px 40px rgba(37,211,102,.6);
+  }
+  .float-wa .pulse-ring {
+    position: absolute; inset: 0;
+    border-radius: 50px;
+    border: 2px solid var(--whatsapp);
+    animation: ring-pulse 2s ease-out infinite;
+  }
+  @keyframes ring-pulse {
+    0%   { opacity: .6; transform: scale(1); }
+    100% { opacity: 0;  transform: scale(1.25); }
+  }
+
+  /* ─── FOOTER ─────────────────────────────────────────────── */
+  footer {
+    background: #261510;
+    color: rgba(255,255,255,.45);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: .78rem;
+  }
+  footer strong { color: rgba(255,255,255,.7); }
+  footer .exclusive {
+    margin-top: .3rem;
+    display: block;
+    color: rgba(255,255,255,.35);
+    font-size: .72rem;
+    letter-spacing: .04em;
+  }
+
+  /* ─── RESPONSIVE ─────────────────────────────────────────── */
+  @media (max-width: 700px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-visual { aspect-ratio: 3/2; max-height: 280px; }
+    .hero-stats { gap: 1.2rem; }
+    .stat-num { font-size: 1.4rem; }
+    .counter-divider { display: none; }
+    .float-wa span { display: none; }
+    .float-wa { padding: .85rem; border-radius: 50%; }
+    .proof-counter { gap: 1rem; }
+    .before-after { height: 160px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, .reveal, .float-wa { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── TOP BAR ────────────────────────────────────────────── -->
+<div class="top-bar">✔ Resposta em menos de 5 minutos no WhatsApp</div>
+
+<!-- ─── NAV ─────────────────────────────────────────── -->
+<header>
+  <div class="container nav-inner">
+    <div class="logo">Belleza<span>.</span> Clínica Estética</div>
+    <a href="https://wa.me/2449XXXXXXXX?text=Olá!%20Vi%20que%20restam%20poucas%20vagas%20esta%20semana%20e%20quero%20garantir%20a%20minha.%20Podem%20me%20explicar%20como%20funciona%20o%20procedimento?" class="wa-btn nav-cta" target="_blank" rel="noopener">
+      <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.555 4.118 1.528 5.855L.057 23.485a.5.5 0 0 0 .638.608l5.807-1.525A11.943 11.943 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.655-.49-5.19-1.35l-.37-.215-3.444.904.919-3.354-.235-.384A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      Ver vagas no WhatsApp
+    </a>
+  </div>
+</header>
+
+<!-- ─── URGENCY BANNER ────────────────────────────────── -->
+<div class="urgency-bar">
+  🔥 <strong>ÚLTIMAS VAGAS:</strong> Restam apenas <strong id="free-count">3</strong> vagas esta semana — promoção especial termina em <strong id="banner-countdown">carregando...</strong>
+</div>
+
+<!-- ─── HERO ──────────────────────────────────────────── -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text reveal">
+      <div class="hero-eyebrow">Clínica Estética em Luanda</div>
+      <h1>Recupere a confiança no seu rosto e sinta-se mais bonita já nas <em>primeiras sessões</em> — com resultados naturais e seguros</h1>
+      <p>Procedimentos faciais e corporais personalizados para mulheres que valorizam cuidar de si. Sem cirurgia, sem risco — só resultados que você vai adorar ver no espelho.</p>
+      <a href="https://wa.me/2449XXXXXXXX?text=Olá!%20Vi%20que%20restam%20poucas%20vagas%20esta%20semana%20e%20quero%20garantir%20a%20minha.%20Podem%20me%20explicar%20como%20funciona%20o%20procedimento?" class="wa-btn" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.555 4.118 1.528 5.855L.057 23.485a.5.5 0 0 0 .638.608l5.807-1.525A11.943 11.943 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.655-.49-5.19-1.35l-.37-.215-3.444.904.919-3.354-.235-.384A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Ver vagas no WhatsApp
+      </a>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">+300</div>
+          <div class="stat-label">Clientes satisfeitas</div>
+        </div>
+        <div>
+          <div class="stat-num">5★</div>
+          <div class="stat-label">Avaliação média</div>
+        </div>
+        <div>
+          <div class="stat-num">4 anos</div>
+          <div class="stat-label">Em Luanda</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── HERO VISUAL COM IMAGEM ────────────────────── -->
+    <div class="hero-visual reveal">
+      <div class="hero-visual-inner">
+        <div class="hero-image-wrap">
+          <!-- 
+            ═══════════════════════════════════════════════════════
+            👇 SUBSTITUA "hero-image.jpg" PELO CAMINHO DA SUA IMAGEM
+            ═══════════════════════════════════════════════════════
+          -->
+          <img src="hero.png" alt="Clínica Estética" loading="lazy">
+        </div>
+        <div class="hero-image-overlay"></div>
+        <div class="hero-content-overlay">
+          <div class="visual-tag">Resultados Reais</div>
+          <div class="visual-badge">
+            <div class="badge-stars">★★★★★</div>
+            <div class="badge-text">"Já indiquei 5 amigas. Resultado é surreal!"</div>
+            <div class="badge-sub">— Sónia M., cliente desde 2022</div>
+          </div>
+          <div class="visual-badge">
+            <div class="badge-stars">★★★★★</div>
+            <div class="badge-text">"Fiquei irreconhecível — do bom!"</div>
+            <div class="badge-sub">— Mariana T., cliente desde 2023</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SOCIAL PROOF ──────────────────────────────────── -->
+<section class="proof">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="tag">Resultados reais</span>
+      <h2>Antes & Depois — Transformações que falam por si</h2>
+      <p>Cada resultado é único, personalizado, e obtido com técnicas seguras e modernas.</p>
+    </div>
+
+    <div class="proof-grid">
+      <!-- ─── CARD 1 ────────────────────────────────── -->
+      <div class="proof-card reveal">
+        <div class="before-after">
+          <div class="ba-side ba-before">
+            <!-- 
+              ═══════════════════════════════════════════════════════
+              👇 SUBSTITUA "antes-1.jpg" PELA SUA IMAGEM
+              ═══════════════════════════════════════════════════════
+            -->
+            <img src="harmonizacaoantes.png" alt="Antes da harmonização facial" loading="lazy">
+            <span class="ba-label">ANTES</span>
+          </div>
+          <div class="ba-divider"></div>
+          <div class="ba-side ba-after">
+            <!-- 
+              ═══════════════════════════════════════════════════════
+              👇 SUBSTITUA "depois-1.jpg" PELA SUA IMAGEM
+              ═══════════════════════════════════════════════════════
+            -->
+            <img src="harmonizacaodepois.png" alt="Depois da harmonização facial" loading="lazy">
+            <span class="ba-label">DEPOIS</span>
+          </div>
+        </div>
+        <div class="proof-info">
+          <div class="proof-title">Harmonização Facial</div>
+          <div class="proof-desc">Contorno natural com ácido hialurônico, lábios e maçãs do rosto.</div>
+          <span class="proof-result">✓ 1 sessão</span>
+        </div>
+      </div>
+
+      <!-- ─── CARD 2 ────────────────────────────────── -->
+      <div class="proof-card reveal">
+        <div class="before-after">
+          <div class="ba-side ba-before">
+            <!-- 
+              ═══════════════════════════════════════════════════════
+              👇 SUBSTITUA "antes-2.jpg" PELA SUA IMAGEM
+              ═══════════════════════════════════════════════════════
+            -->
+            <img src="rejuvenescimentoantes.png" alt="Antes do rejuvenescimento" loading="lazy">
+            <span class="ba-label">ANTES</span>
+          </div>
+          <div class="ba-divider"></div>
+          <div class="ba-side ba-after">
+            <!-- 
+              ═══════════════════════════════════════════════════════
+              👇 SUBSTITUA "depois-2.jpg" PELA SUA IMAGEM
+              ═══════════════════════════════════════════════════════
+            -->
+            <img src="rejuvenescimentodepois.png" alt="Depois do rejuvenescimento" loading="lazy">
+            <span class="ba-label">DEPOIS</span>
+          </div>
+        </div>
+        <div class="proof-info">
+          <div class="proof-title">Rejuvenescimento Facial</div>
+          <div class="proof-desc">Pele mais firme, manchas atenuadas e brilho natural restaurado.</div>
+          <span class="proof-result">✓ 3 sessões</span>
+        </div>
+      </div>
+
+      <!-- ─── CARD 3 ────────────────────────────────── -->
+      <div class="proof-card reveal">
+        <div class="before-after">
+          <div class="ba-side ba-before">
+            <!-- 
+              ═══════════════════════════════════════════════════════
+              👇 SUBSTITUA "antes-3.jpg" PELA SUA IMAGEM
+              ═══════════════════════════════════════════════════════
+            -->
+            <img src="pelelisaantes.png" alt="Antes da limpeza de pele" loading="lazy">
+            <span class="ba-label">ANTES</span>
+          </div>
+          <div class="ba-divider"></div>
+          <div class="ba-side ba-after">
+            <!-- 
+              ═══════════════════════════════════════════════════════
+              👇 SUBSTITUA "depois-3.jpg" PELA SUA IMAGEM
+              ═══════════════════════════════════════════════════════
+            -->
+            <img src="pelelisadepois.png" alt="Depois da limpeza de pele" loading="lazy">
+            <span class="ba-label">DEPOIS</span>
+          </div>
+        </div>
+        <div class="proof-info">
+          <div class="proof-title">Limpeza de Pele Premium</div>
+          <div class="proof-desc">Poros limpos, pele unificada e textura visivelmente suave.</div>
+          <span class="proof-result">✓ 1 sessão</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proof-counter reveal">
+      <div>
+        <div class="counter-num">+50</div>
+        <div class="counter-label">Clientes este mês</div>
+      </div>
+      <div class="counter-divider"></div>
+      <div>
+        <div class="counter-num">98%</div>
+        <div class="counter-label">Voltam para mais sessões</div>
+      </div>
+      <div class="counter-divider"></div>
+      <div>
+        <div class="counter-num">5★</div>
+        <div class="counter-label">Avaliação no Google</div>
+      </div>
+      <div class="counter-divider"></div>
+      <div>
+        <div class="counter-num">0</div>
+        <div class="counter-label">Complicações registadas</div>
+      </div>
+    </div>
+
+    <div class="testimonials">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        Fiz harmonização facial e o resultado foi além do que esperava. A equipa é muito atenciosa e o ambiente é lindo. Já indiquei para todas as minhas amigas!
+        <div class="testi-author">— Joana M., 34 anos · Talatona</div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        Tinha medo de fazer procedimentos estéticos, mas a Dra. explicou tudo com calma. O resultado da limpeza de pele foi incrível. A minha autoestima voltou!
+        <div class="testi-author">— Fernanda K., 28 anos · Luanda</div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        Melhor investimento que já fiz em mim mesma. Três sessões de rejuvenescimento e parece que tirei 5 anos do rosto. Vale cada kwanza!
+        <div class="testi-author">— Rosa A., 42 anos · Miramar</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BENEFITS ──────────────────────────────────────── -->
+<section class="benefits">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="tag">Por que escolher a Belleza</span>
+      <h2>Cuidado que vai além da estética</h2>
+      <p>Cada detalhe foi pensado para que você se sinta segura, valorizada e deslumbrante.</p>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card reveal">
+        <span class="benefit-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </span>
+        <div class="benefit-title">Resultados Rápidos e Visíveis</div>
+        <div class="benefit-text">Muitos tratamentos mostram efeito imediato ou em poucas sessões — você não espera meses para se sentir bem.</div>
+      </div>
+      <div class="benefit-card reveal">
+        <span class="benefit-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </span>
+        <div class="benefit-title">Atendimento Personalizado</div>
+        <div class="benefit-text">Nenhuma cliente é igual. Avaliamos o seu caso individualmente e criamos um plano feito só para você.</div>
+      </div>
+      <div class="benefit-card reveal">
+        <span class="benefit-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        </span>
+        <div class="benefit-title">Técnicas Modernas e Seguras</div>
+        <div class="benefit-text">Equipamentos de última geração e produtos certificados. Procedimentos minimamente invasivos com máxima eficácia.</div>
+      </div>
+      <div class="benefit-card reveal">
+        <span class="benefit-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg>
+        </span>
+        <div class="benefit-title">Ambiente Premium e Discreto</div>
+        <div class="benefit-text">Clínica elegante em Luanda, com higiene rigorosa, conforto total e sigilo absoluto no seu cuidado.</div>
+      </div>
+      <div class="benefit-card reveal">
+        <span class="benefit-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </span>
+        <div class="benefit-title">Profissionais Qualificadas</div>
+        <div class="benefit-text">Equipa certificada e com anos de experiência em estética avançada, atualizada com as melhores tendências mundiais.</div>
+      </div>
+      <div class="benefit-card reveal">
+        <span class="benefit-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </span>
+        <div class="benefit-title">Suporte Pós-Tratamento</div>
+        <div class="benefit-text">Acompanhamento pelo WhatsApp após cada procedimento para garantir que o seu resultado seja perfeito.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── GUARANTEE ──────────────────────────────────────── -->
+<section class="guarantee reveal">
+  <div class="container">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+    <h3>Garantia de Satisfação</h3>
+    <p>Se não ficar 100% satisfeita com o resultado, devolvemos o seu dinheiro. Sem perguntas.</p>
+  </div>
+</section>
+
+<!-- ─── PROCEDURES ─────────────────────────────────────── -->
+<section class="procedures">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="tag">Nossos Procedimentos</span>
+      <h2>O que podemos fazer por você</h2>
+      <p>Tratamentos cuidadosamente selecionados para realçar a sua beleza natural com segurança.</p>
+    </div>
+    <div class="proc-grid">
+      <div class="proc-card reveal">
+        <span class="proc-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </span>
+        <div class="proc-name">Harmonização Facial</div>
+        <div class="proc-desc">Contornos e volume estratégico com ácido hialurônico para um rosto mais equilibrado e jovial — resultado natural e elegante.</div>
+        <span class="proc-tag">Mais Pedido</span>
+      </div>
+      <div class="proc-card reveal">
+        <span class="proc-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </span>
+        <div class="proc-name">Limpeza de Pele Premium</div>
+        <div class="proc-desc">Extração profunda, hidratação e tratamento personalizado para pele limpa, suave e com brilho saudável desde a primeira sessão.</div>
+        <span class="proc-tag">Ideal para Iniciar</span>
+      </div>
+      <div class="proc-card reveal">
+        <span class="proc-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </span>
+        <div class="proc-name">Rejuvenescimento Facial</div>
+        <div class="proc-desc">Bioestimuladores de colágeno e protocolos anti-aging para pele mais firme, linhas suavizadas e aparência até 10 anos mais jovem.</div>
+        <span class="proc-tag">Anti-Idade</span>
+      </div>
+      <div class="proc-card reveal">
+        <span class="proc-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        </span>
+        <div class="proc-name">Peeling Químico</div>
+        <div class="proc-desc">Renovação celular profunda para eliminar manchas, acne e imperfeições, revelando uma pele nova e uniforme com brilho natural.</div>
+        <span class="proc-tag">Anti-Manchas</span>
+      </div>
+      <div class="proc-card reveal">
+        <span class="proc-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H4"/><path d="M12 4v16"/><path d="M12 4l-4 4"/><path d="M12 4l4 4"/><path d="M12 20l-4-4"/><path d="M12 20l4-4"/></svg>
+        </span>
+        <div class="proc-name">Modelagem Corporal</div>
+        <div class="proc-desc">Técnicas avançadas de sculpting não invasivo para definir silhueta, reduzir medidas e melhorar a textura da pele corporal.</div>
+        <span class="proc-tag">Corpo</span>
+      </div>
+      <div class="proc-card reveal">
+        <span class="proc-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </span>
+        <div class="proc-name">Protocolo Glow Skin</div>
+        <div class="proc-desc">Sessão intensiva de hidratação e luminosidade — perfeita antes de eventos, casamentos ou ocasiões especiais que pedem pele impecável.</div>
+        <span class="proc-tag">Especial</span>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top: 2.5rem;">
+      <a href="https://wa.me/2449XXXXXXXX?text=Olá!%20Vi%20que%20restam%20poucas%20vagas%20esta%20semana%20e%20quero%20garantir%20a%20minha.%20Podem%20me%20explicar%20como%20funciona%20o%20procedimento?" class="wa-btn reveal" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.555 4.118 1.528 5.855L.057 23.485a.5.5 0 0 0 .638.608l5.807-1.525A11.943 11.943 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.655-.49-5.19-1.35l-.37-.215-3.444.904.919-3.354-.235-.384A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Ver vagas no WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── URGENCY ────────────────────────────────────────── -->
+<section class="urgency" id="urgency-section">
+  <div class="container">
+    <div class="urgency-box reveal">
+      <div class="urgency-badge">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Disponibilidade limitada
+      </div>
+      <h2>A agenda desta semana está quase cheia</h2>
+      <p>Reservamos um número limitado de vagas por semana para garantir atendimento exclusivo e de qualidade a cada cliente. Quando encher, fecha.</p>
+
+      <div class="slots" id="slots-grid"></div>
+      <p class="slots-label">Restam apenas <strong id="free-count-2">3 vagas</strong> disponíveis esta semana</p>
+
+      <p style="font-size:.82rem;color:var(--muted);margin-bottom:.8rem;">⏳ A promoção especial termina em:</p>
+      <div class="countdown-wrap">
+        <div class="cd-block"><div class="cd-num" id="cd-h">00</div><div class="cd-label">Horas</div></div>
+        <div class="cd-block"><div class="cd-num" id="cd-m">00</div><div class="cd-label">Min</div></div>
+        <div class="cd-block"><div class="cd-num" id="cd-s">00</div><div class="cd-label">Seg</div></div>
+      </div>
+
+      <a href="https://wa.me/2449XXXXXXXX?text=Olá!%20Vi%20que%20restam%20poucas%20vagas%20esta%20semana%20e%20quero%20garantir%20a%20minha.%20Podem%20me%20explicar%20como%20funciona%20o%20procedimento?" class="wa-btn" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.555 4.118 1.528 5.855L.057 23.485a.5.5 0 0 0 .638.608l5.807-1.525A11.943 11.943 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.655-.49-5.19-1.35l-.37-.215-3.444.904.919-3.354-.235-.384A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Ver vagas no WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FINAL CTA ──────────────────────────────────────── -->
+<section class="final-cta">
+  <div class="container reveal">
+    <span class="tag" style="color:var(--gold)">Dê o primeiro passo</span>
+    <h2>Você merece se sentir incrível no espelho</h2>
+    <p>Não adie mais o cuidado que você merece. Fale agora com a nossa equipa, tire todas as suas dúvidas e garanta a sua vaga sem compromisso.</p>
+    <a href="https://wa.me/2449XXXXXXXX?text=Olá!%20Vi%20que%20restam%20poucas%20vagas%20esta%20semana%20e%20quero%20garantir%20a%20minha.%20Podem%20me%20explicar%20como%20funciona%20o%20procedimento?" class="wa-btn" target="_blank" rel="noopener">
+      <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.555 4.118 1.528 5.855L.057 23.485a.5.5 0 0 0 .638.608l5.807-1.525A11.943 11.943 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.655-.49-5.19-1.35l-.37-.215-3.444.904.919-3.354-.235-.384A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      🔥 Ver vagas no WhatsApp
+    </a>
+    <p class="final-note">⚡ Restam poucas vagas — resposta em menos de 5 minutos</p>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─────────────────────────────────────────── -->
+<footer>
+  <strong>Belleza Clínica Estética</strong> · Luanda, Angola<br>
+  <span style="margin-top:.3rem;display:block">© 2025 Todos os direitos reservados. Procedimentos realizados por profissionais certificadas.</span>
+  <span class="exclusive">Atendimento apenas com hora marcada · Luanda Sul</span>
+</footer>
+
+<!-- ─── FLOATING WHATSAPP BUTTON ──────────────────────── -->
+<a href="https://wa.me/2449XXXXXXXX?text=Olá!%20Vi%20que%20restam%20poucas%20vagas%20esta%20semana%20e%20quero%20garantir%20a%20minha.%20Podem%20me%20explicar%20como%20funciona%20o%20procedimento?" class="float-wa" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <div class="pulse-ring"></div>
+  <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.555 4.118 1.528 5.855L.057 23.485a.5.5 0 0 0 .638.608l5.807-1.525A11.943 11.943 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.655-.49-5.19-1.35l-.37-.215-3.444.904.919-3.354-.235-.384A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+  <span>Ver vagas</span>
+</a>
+
+<!-- ─── JAVASCRIPT ──────────────────────────────────────── -->
+<script>
+/* ── Scroll reveal ── */
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => io.observe(el));
+
+/* ── Slots grid (11 total, 8 ocupadas = 3 vagas) ── */
+(function buildSlots() {
+  const total = 11, taken = 8;
+  const grid = document.getElementById('slots-grid');
+  const freeCount = total - taken;
+  document.getElementById('free-count').textContent = freeCount + ' vagas';
+  document.getElementById('free-count-2').textContent = freeCount + ' vagas';
+  for (let i = 0; i < total; i++) {
+    const s = document.createElement('div');
+    s.className = 'slot ' + (i < taken ? 'taken' : 'free');
+    grid.appendChild(s);
+  }
+})();
+
+/* ── Countdown timer (ends Sunday midnight) ── */
+function getEndTime() {
+  const now = new Date();
+  const end = new Date(now);
+  const daysUntilSunday = (7 - now.getDay()) % 7 || 7;
+  end.setDate(now.getDate() + daysUntilSunday);
+  end.setHours(23, 59, 59, 0);
+  return end;
+}
+
+const endTime = getEndTime();
+
+function updateCountdown() {
+  const now = new Date();
+  const diff = endTime - now;
+  if (diff <= 0) { return; }
+  const h = Math.floor(diff / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  const pad = n => String(n).padStart(2,'0');
+  document.getElementById('cd-h').textContent = pad(h);
+  document.getElementById('cd-m').textContent = pad(m);
+  document.getElementById('cd-s').textContent = pad(s);
+  document.getElementById('banner-countdown').textContent = `${pad(h)}h ${pad(m)}m ${pad(s)}s`;
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* ── Auto-scroll after 5 seconds ── */
+setTimeout(() => {
+  document.getElementById('urgency-section').scrollIntoView({ behavior: 'smooth' });
+}, 5000);
+
+/* ── Staggered reveal delays ── */
+document.querySelectorAll('.benefits-grid .benefit-card').forEach((el, i) => {
+  el.style.transitionDelay = (i * 0.08) + 's';
+});
+document.querySelectorAll('.proc-grid .proc-card').forEach((el, i) => {
+  el.style.transitionDelay = (i * 0.07) + 's';
+});
+</script>
+</body>
+</html>
